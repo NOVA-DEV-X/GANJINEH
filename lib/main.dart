@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:intl/intl.dart';
@@ -123,7 +124,7 @@ class _GanjinehAppState extends State<GanjinehApp> {
     debugShowCheckedModeBanner: false,
     title: 'Ganjineh',
     theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: blue), scaffoldBackgroundColor: page, useMaterial3: true, fontFamily: 'Arial'),
-    home: Directionality(textDirection: english ? TextDirection.ltr : TextDirection.rtl, child: Scaffold(
+    home: Directionality(textDirection: english ? ui.TextDirection.ltr : ui.TextDirection.rtl, child: Scaffold(
       appBar: AppBar(backgroundColor: navy, foregroundColor: Colors.white, title: const Text('◈ GANJINEH', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.2)), actions: [
         TextButton(onPressed: () => setState(() => english = !english), child: Text(english ? 'فارسی' : 'EN', style: const TextStyle(color: Colors.white))),
       ]),
