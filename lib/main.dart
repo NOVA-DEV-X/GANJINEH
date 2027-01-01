@@ -76,6 +76,10 @@ class _GanjinehAppState extends State<GanjinehApp> {
     for (final t in monthTransactions.where((t) => !t.income)) { result[t.category] = (result[t.category] ?? 0) + t.amount; }
     return result;
   }
+  List<MapEntry<String, int>> get topCategoryExpenses {
+    final entries = categoryExpenses.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    return entries.take(5).toList();
+  }
   Future<void> setBudget() async {
     final c = TextEditingController(text: monthlyBudget > 0 ? monthlyBudget.toString() : '');
     final ok = await showDialog<bool>(context: context, builder: (d) => AlertDialog(
@@ -203,12 +207,12 @@ class _GanjinehAppState extends State<GanjinehApp> {
             const Divider(height: 24),
             Text(tr('هزینه بر اساس دسته‌بندی','Spending by category'), style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            ...categoryExpenses.entries.toList()..sort((a,b) => b.value.compareTo(a.value)),
-          ].take(5).map((e) => Padding(padding: const EdgeInsets.only(top: 8), child: Column(children: [
-            Row(children: [Expanded(child: Text(e.key, style: const TextStyle(fontSize: 12))), Text(money(e.value), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold))]),
-            const SizedBox(height: 4),
-            LinearProgressIndicator(value: monthExpense == 0 ? 0 : e.value / monthExpense, minHeight: 5, borderRadius: BorderRadius.circular(5)),
-          ]))),
+            ...topCategoryExpenses.map((e) => Padding(padding: const EdgeInsets.only(top: 8), child: Column(children: [
+              Row(children: [Expanded(child: Text(e.key, style: const TextStyle(fontSize: 12))), Text(money(e.value), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold))]),
+              const SizedBox(height: 4),
+              LinearProgressIndicator(value: monthExpense == 0 ? 0 : e.value / monthExpense, minHeight: 5, borderRadius: BorderRadius.circular(5)),
+            ]))),
+          ],
         ]))),
         const SizedBox(height: 16),
         Row(children: [
